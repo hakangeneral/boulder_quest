@@ -15,6 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Godot dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvulkan1 libvulkan-dev mesa-vulkan-drivers vulkan-tools
+
       - name: Export Android Debug APK
         uses: firebelley/godot-export@v8.0.0
         with:
@@ -42,6 +47,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install Godot dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvulkan1 libvulkan-dev mesa-vulkan-drivers vulkan-tools
 
       - name: Export Android Release APK
         uses: firebelley/godot-export@v8.0.0
