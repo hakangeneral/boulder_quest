@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="//enemy_boss_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_boss.gd" id="1_enemy_boss_script"]
+
+[node name="EnemyBoss" type="CharacterBody2D"]
+script = ExtResource("1_enemy_boss_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+centered = true
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = RectangleShape2D {
+	size = Vector2(40, 40)
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

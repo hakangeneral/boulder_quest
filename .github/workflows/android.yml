@@ -1,0 +1,60 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: 4.3
+          template_version: 4.3.stable
+          export_name: Android
+          export_path: builds/boulder_quest_debug.apk
+          debug: true
+          relative_project_path: ./
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: boulder_quest-debug-apk
+          path: builds/boulder_quest_debug.apk
+          retention-days: 30
+
+  build-android-release:
+    name: Build Android Release APK (requires keystore)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: 4.3
+          template_version: 4.3.stable
+          export_name: Android
+          export_path: builds/boulder_quest_release.apk
+          debug: false
+          relative_project_path: ./
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: boulder_quest-release-apk
+          path: builds/boulder_quest_release.apk
+          retention-days: 30

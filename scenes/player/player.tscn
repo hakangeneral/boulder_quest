@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="//player_scene"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+centered = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = RectangleShape2D {
+	size = Vector2(28, 28)
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

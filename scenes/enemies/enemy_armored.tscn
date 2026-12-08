@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="//enemy_armored_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_armored.gd" id="1_enemy_armored_script"]
+
+[node name="EnemyArmored" type="CharacterBody2D"]
+script = ExtResource("1_enemy_armored_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+centered = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = RectangleShape2D {
+	size = Vector2(28, 28)
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

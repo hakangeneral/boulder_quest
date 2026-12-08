@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="//enemy_basic_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_basic.gd" id="1_enemy_basic_script"]
+
+[node name="EnemyBasic" type="CharacterBody2D"]
+script = ExtResource("1_enemy_basic_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+centered = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = RectangleShape2D {
+	size = Vector2(26, 26)
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

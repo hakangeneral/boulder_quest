@@ -1,0 +1,198 @@
+; Engine configuration file for Godot 4.x
+; BOULDER QUEST - Boulder Dash inspired mining adventure game
+
+[application]
+
+config/name="Boulder Quest"
+config/description="Classic mining adventure inspired by Boulder Dash"
+config/icon="res://assets/sprites/ui/icon.png"
+config/default_rendering_device="Vulkan"
+
+run/main_scene="res://scenes/main/main.tscn"
+run/low_processor_usage_mode="true"
+run/low_processor_usage_sleep_usec=1000
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/resizable=true
+window/size/fullscreen=false
+window/size/borderless=false
+window/size/always_on_top=false
+window/per_pixel_transparency/allowed=false
+window/per_pixel_transparency/enabled=false
+window/vsync_mode=0
+window/mouse/cursor_visible=true
+window/mouse/auto_grab=false
+
+rendering/renderer/rendering_method="gl_compatibility"
+rendering/2d/default_canvas_item_texture_filter=0
+rendering/2d/default_texture_filter=0
+rendering/quality/filters/anisotropic_filter_level=0
+rendering/quality/filters/sdf_oversize=1.0
+rendering/quality/depth/prepass_enable=false
+rendering/quality/shadows/atlas_size=0
+rendering/quality/sss/half_resolution=false
+rendering/quality/sss/refraction_depth=false
+rendering/quality/sss/sss_depth=false
+rendering/quality/sss/ssr_depth=false
+rendering/quality/reflection_probes/atlas_size=0
+rendering/quality/reflection_probes/atlas_size_mobile=0
+rendering/quality/gi/ssgx_cell_size=0
+rendering/quality/gi/ssgx_cell_size_mobile=0
+rendering/quality/gi/sdi_cell_size=0
+rendering/quality/gi/sdi_cell_size_mobile=0
+rendering/quality/gi/ssil_cell_size=0
+rendering/quality/gi/ssil_cell_size_mobile=0
+rendering/quality/gi/sdfgi_cell_size=0
+rendering/quality/gi/sdfgi_cell_size_mobile=0
+rendering/quality/gi/sdfo_cell_size=0
+rendering/quality/gi/sdfo_cell_size_mobile=0
+rendering/quality/gi/ssdo_cell_size=0
+rendering/quality/gi/ssdo_cell_size_mobile=0
+
+[input]
+
+ui_accept = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777221, "physical_keycode": 16777221), Object(InputEventKey, "keycode": 32, "physical_keycode": 32), Object(InputEventJoypadButton, "button_index": 0)]
+}
+ui_cancel = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777217, "physical_keycode": 16777217), Object(InputEventJoypadButton, "button_index": 1)]
+}
+ui_up = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777231, "physical_keycode": 16777231), Object(InputEventKey, "keycode": 119, "physical_keycode": 119), Object(InputEventJoypadButton, "button_index": 12)]
+}
+ui_down = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777234, "physical_keycode": 16777234), Object(InputEventKey, "keycode": 115, "physical_keycode": 115), Object(InputEventJoypadButton, "button_index": 13)]
+}
+ui_left = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777232, "physical_keycode": 16777232), Object(InputEventKey, "keycode": 97, "physical_keycode": 97), Object(InputEventJoypadButton, "button_index": 14)]
+}
+ui_right = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777233, "physical_keycode": 16777233), Object(InputEventKey, "keycode": 100, "physical_keycode": 100), Object(InputEventJoypadButton, "button_index": 15)]
+}
+
+move_up = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777231), Object(InputEventKey, "keycode": 119)]
+}
+move_down = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777234), Object(InputEventKey, "keycode": 115)]
+}
+move_left = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777232), Object(InputEventKey, "keycode": 97)]
+}
+move_right = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777233), Object(InputEventKey, "keycode": 100)]
+}
+action_dig = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 32), Object(InputEventKey, "keycode": 120), Object(InputEventJoypadButton, "button_index": 0)]
+}
+action_bomb = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 98), Object(InputEventKey, "keycode": 99), Object(InputEventJoypadButton, "button_index": 2)]
+}
+action_pause = {
+	"deadzone": 0.5,
+	"events": [Object(InputEventKey, "keycode": 16777217), Object(InputEventKey, "keycode": 112), Object(InputEventJoypadButton, "button_index": 9)]
+}
+
+[autoload]
+
+GameManager="*res://scripts/systems/game_manager.gd"
+LevelManager="*res://scripts/systems/level_manager.gd"
+SaveManager="*res://scripts/systems/save_manager.gd"
+AudioManager="*res://scripts/systems/audio_manager.gd"
+UIManager="*res://scripts/systems/ui_manager.gd"
+PhysicsManager="*res://scripts/systems/physics_manager.gd"
+ExplosionManager="*res://scripts/systems/explosion_manager.gd"
+InputManager="*res://scripts/systems/input_manager.gd"
+
+[physics]
+
+physics/common/physics_ticks_per_second=60
+physics/2d/default_gravity=980.0
+physics/2d/default_gravity_vector=Vector2(0, 980)
+
+[rendering]
+
+rendering/quality/filters/anisotropic_filter_level=0
+rendering/2d/default_canvas_item_texture_filter=0
+rendering/2d/default_texture_filter=0
+rendering/quality/shadows/atlas_size=0
+
+[gui]
+
+gui/theme/default_font="res://assets/fonts/ui_font.tres"
+gui/common/default_scroll_deadzone=0
+
+[export]
+
+export/projects/boulder_quest_pc="PC"
+export/projects/boulder_quest_android="Android"
+
+[export/projects/boulder_quest_pc]
+
+export/path="builds/boulder_quest_pc"
+export/include_filter=""
+export/exclude_filter=""
+export/encryption_key=""
+export/custom_template/debug=""
+export/custom_template/release=""
+export/features="PC"
+export/export_console_wrapper=true
+export/export_with_debug=false
+export/include_gdscript_source_code=false
+export/include_pck_files=true
+
+[export/projects/boulder_quest_android]
+
+export/path="builds/boulder_quest_android.apk"
+export/include_filter=""
+export/exclude_filter=""
+export/encryption_key=""
+export/custom_template/debug=""
+export/custom_template/release=""
+export/features="Android,Mobile,Touchscreen"
+export/export_console_wrapper=false
+export/export_with_debug=false
+export/include_gdscript_source_code=false
+export/include_pck_files=true
+export/android/keystore/debug=""
+export/android/keystore/release=""
+export/android/keystore/debug_user=""
+export/android/keystore/release_user=""
+export/android/keystore/debug_password=""
+export/android/keystore/release_password=""
+export/android/package_name="com.boulderquest.game"
+export/android/version_code=1
+export/android/version_name="1.0.0"
+export/android/permissions=["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE", "android.permission.WRITE_EXTERNAL_STORAGE"]
+export/android/min_sdk=21
+export/android/target_sdk=34
+export/android/max_sdk=0
+export/android/screen_orientation="landscape"
+export/android/architectures=["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
+export/android/use_custom_build=false
+export/android/custom_gradle_build=""
+
+[plugins]
+
+editor/preferred_text_editor=""
+
+[editor]
+
+interface/editor/primary_language="en"
+filesystem/file_dialog/prefer_type_filter="*"
+filesystem/file_dialog/type_filters=["*"]

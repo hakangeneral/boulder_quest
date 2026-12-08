@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="//main_scene"]
+
+[ext_resource type="Script" path="res://scripts/systems/game_manager.gd" id="1_game_manager"]
+[ext_resource type="Script" path="res://scripts/systems/level_manager.gd" id="2_level_manager"]
+[ext_resource type="Script" path="res://scripts/systems/save_manager.gd" id="3_save_manager"]
+[ext_resource type="Script" path="res://scripts/systems/audio_manager.gd" id="4_audio_manager"]
+[ext_resource type="Script" path="res://scripts/systems/ui_manager.gd" id="5_ui_manager"]
+[ext_resource type="Script" path="res://scripts/systems/physics_manager.gd" id="6_physics_manager"]
+[ext_resource type="Script" path="res://scripts/systems/explosion_manager.gd" id="7_explosion_manager"]
+[ext_resource type="Script" path="res://scripts/systems/input_manager.gd" id="8_input_manager"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="9_player_scene"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="10_player_script"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_game_manager")
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("2_level_manager")
+
+[node name="SaveManager" type="Node" parent="."]
+script = ExtResource("3_save_manager")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("4_audio_manager")
+
+[node name="UIManager" type="Node" parent="."]
+script = ExtResource("5_ui_manager")
+
+[node name="PhysicsManager" type="Node" parent="."]
+script = ExtResource("6_physics_manager")
+
+[node name="ExplosionManager" type="Node" parent="."]
+script = ExtResource("7_explosion_manager")
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("8_input_manager")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="GameCamera" type="Camera2D" parent="World"]
+anchor_mode = 2
+drag_margin_enabled = true
+drag_margin_h = 0.2
+drag_margin_v = 0.2
+zoom = Vector2(1, 1)
+
+[node name="Player" type="Node2D" parent="World" instance=ExtResource("9_player_scene")]
