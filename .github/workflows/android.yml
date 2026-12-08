@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Godot
-        uses: firebelley/godot-export@v6
+        uses: firebelley/godot-export@v5
         with:
           godot_version: 4.3
           template_version: 4.3.stable
@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Godot
-        uses: firebelley/godot-export@v6
+        uses: firebelley/godot-export@v5
         with:
           godot_version: 4.3
           template_version: 4.3.stable
