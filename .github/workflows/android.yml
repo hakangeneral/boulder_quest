@@ -23,6 +23,7 @@ jobs:
           relative_project_path: ./
           presets_to_export: "Android"
           export_debug: true
+          verbose: true
           cache: true
 
       - name: Upload Debug APK
@@ -50,6 +51,7 @@ jobs:
           relative_project_path: ./
           presets_to_export: "Android"
           export_debug: false
+          verbose: true
           cache: true
 
       - name: Upload Release APK
