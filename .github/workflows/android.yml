@@ -21,15 +21,15 @@ jobs:
           godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
           relative_project_path: ./
-          export_name: Android
-          debug: true
+          presets_to_export: "Android"
+          export_debug: true
           cache: true
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: boulder_quest-debug-apk
-          path: builds/boulder_quest_debug.apk
+          path: builds/boulder_quest_android.apk
           retention-days: 30
 
   build-android-release:
@@ -48,13 +48,13 @@ jobs:
           godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
           relative_project_path: ./
-          export_name: Android
-          debug: false
+          presets_to_export: "Android"
+          export_debug: false
           cache: true
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: boulder_quest-release-apk
-          path: builds/boulder_quest_release.apk
+          path: builds/boulder_quest_android.apk
           retention-days: 30
